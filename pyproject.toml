@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "belo-cs"
+version = "0.1.1"
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1", "Pillow>=10"]
+
+[project.optional-dependencies]
+harness = ["lm-eval==0.4.13", "rouge-score>=0.1.2"]
+local = ["torch", "accelerate", "transformers==4.57.6", "torchvision"]
+metrics = ["pandas", "nltk", "rouge-score", "bert-score"]
+deepseek = ["openai>=1.0"]
+judge = ["pandas", "openai", "anthropic", "google-genai"]
+
+[project.scripts]
+belo-cs = "belo_cs.run:main"
+
+[tool.setuptools]
+packages = ["belo_cs"]

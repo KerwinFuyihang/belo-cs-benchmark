@@ -1,0 +1,20 @@
+task: belo_cs_individual_q6
+custom_dataset: !function helpers.cases
+dataset_kwargs:
+  question: "6"
+test_split: test
+output_type: generate_until
+doc_to_text: prompt
+doc_to_target: reference
+doc_to_image: !function helpers.images
+process_results: !function helpers.score
+metric_list:
+  - metric: rouge_l_f1
+    aggregation: mean
+    higher_is_better: true
+generation_kwargs:
+  until: []
+  max_gen_toks: 1200
+  do_sample: false
+metadata:
+  version: 1

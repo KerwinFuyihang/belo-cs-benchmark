@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+*.pyc
+.env*
+.venv/
+*.xlsx
+*.jsonl
+100 cases/
+results/
+.DS_Store
