@@ -1,4 +1,4 @@
-task: belo_cs_individual_q6
+task: belo_cr_individual_q6
 custom_dataset: !function helpers.cases
 dataset_kwargs:
   question: "6"

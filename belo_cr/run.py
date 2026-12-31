@@ -5,37 +5,37 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 
-from belo_cs.dataset import load_cases
-from belo_cs.matching import ADJUDICATOR
-from belo_cs.protocol import VERSION, run_case
+from belo_cr.dataset import load_cases
+from belo_cr.matching import ADJUDICATOR
+from belo_cr.protocol import VERSION, run_case
 
 
 def clients(args):
     if args.backend == "lm-eval":
-        from belo_cs.harness import HarnessClient
+        from belo_cr.harness import HarnessClient
         target = HarnessClient.load(args.target_model, args.model_args, args.target_temperature,
                                     args.target_max_tokens)
     elif args.backend == "deepseek":
-        from belo_cs.belo_v2_deepseek_client import DeepSeekLLMClient
+        from belo_cr.belo_v2_deepseek_client import DeepSeekLLMClient
         if any(os.getenv(k, "").lower().strip() in {"true", "yes", "1", "on"} for k in
                ("DEEPSEEK_SKIP_IMAGES", "DEEPSEEK_USE_REASONING_AS_ANSWER")):
             raise ValueError("Disable image skipping and reasoning-as-answer for the manuscript protocol")
         target = DeepSeekLLMClient(SimpleNamespace(model_path=args.target_model,
                                     max_tokens=args.target_max_tokens, temperature=args.target_temperature))
     else:
-        from belo_cs.local_backend import Local
+        from belo_cr.local_backend import Local
         target = Local(args.target_model, args.cache_dir, args.dtype, args.device_map,
                        args.target_temperature, args.target_max_tokens)
     matcher = None
     if args.strategy == "sequential":
-        from belo_cs.local_backend import Local
+        from belo_cr.local_backend import Local
         matcher = Local(ADJUDICATOR, args.cache_dir, args.dtype, args.matcher_device_map,
                         0, 2048, matcher=True)
     return target, matcher
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run BELO-CS with Sequential or Individual Prompting.")
+    parser = argparse.ArgumentParser(description="Run BELO-CR with Sequential or Individual Prompting.")
     parser.add_argument("--excel-path", type=Path, default=Path("BELO2_dataset_100_case.xlsx"))
     parser.add_argument("--pmc-image-root", type=Path, default=Path("100 cases"))
     parser.add_argument("--start-row", type=int, default=0)

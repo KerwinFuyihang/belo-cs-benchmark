@@ -8,9 +8,9 @@ from tokenizers import Tokenizer, models, pre_tokenizers
 from transformers import (CLIPImageProcessor, LlavaConfig, LlavaForConditionalGeneration,
                           LlavaProcessor, PreTrainedTokenizerFast)
 
-from belo_cs.dataset import load_cases
-from belo_cs.harness import HarnessClient
-from belo_cs.protocol import run_case
+from belo_cr.dataset import load_cases
+from belo_cr.harness import HarnessClient
+from belo_cr.protocol import run_case
 from harness_check import NoMatches
 from lm_eval.tasks import TaskManager
 from lm_eval.evaluator import evaluate
@@ -63,7 +63,7 @@ if __name__ == "__main__":
             print(strategy, len(submitted), sum(submitted), "image submissions")
         assert client.index == 102 and any(seen)
         tasks = TaskManager(include_path=str(Path(__file__).resolve().parents[1]/"tasks"),
-                            include_defaults=False).load(["belo_cs_individual_q6","belo_cs_individual_q7"])
+                            include_defaults=False).load(["belo_cr_individual_q6","belo_cr_individual_q7"])
         for task in tasks["tasks"].values():
             task.config.generation_kwargs["max_gen_toks"] = 2
         results = evaluate(lm=client.lm, task_dict=tasks, limit=5, apply_chat_template=True,

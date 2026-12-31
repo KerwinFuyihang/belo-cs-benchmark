@@ -5,9 +5,9 @@ from pathlib import Path
 from datasets import Dataset, DatasetDict
 from rouge_score.rouge_scorer import RougeScorer
 
-from belo_cs.dataset import load_cases
-from belo_cs.harness import visuals
-from belo_cs.protocol import SYSTEM, diagnosis_input
+from belo_cr.dataset import load_cases
+from belo_cr.harness import visuals
+from belo_cr.protocol import SYSTEM, diagnosis_input
 
 scorer = RougeScorer(["rougeL"], use_stemmer=True)
 

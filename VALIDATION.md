@@ -6,7 +6,7 @@ Individual Q5 now uses the four expert reference answers. The workbook check ver
 
 | Check | Observed |
 |---|---|
-| Native external task discovery (lm-eval 0.4.13) | belo_cs_individual_q6 and belo_cs_individual_q7 |
+| Native external task discovery (lm-eval 0.4.13) | belo_cr_individual_q6 and belo_cr_individual_q7 |
 | Standard task evaluator with an offline LM test double | 5 cases × 2 questions, ROUGE-L computed |
 | hf-multimodal with a randomly initialized tiny LLaVA | 5 cases × 2 questions, ROUGE-L computed |
 | Sequential controller via hf-multimodal | 51 requests; 74 image submissions |

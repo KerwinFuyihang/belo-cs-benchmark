@@ -1,6 +1,6 @@
-from belo_cs.matching import match
+from belo_cr.matching import match
 
-VERSION = "belo-cs-0.1.1"
+VERSION = "belo-cr-0.1.1"
 SYSTEM = ("You are an expert in ophthalmology. Use only the clinical information and "
           "any images provided. Give a concise, clinically grounded answer.")
 QUESTIONS = {

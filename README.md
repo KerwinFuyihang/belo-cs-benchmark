@@ -1,6 +1,6 @@
-# BELO-CS
+# BELO-CR
 
-BELO-CS runs multimodal ophthalmology cases under two prompting strategies:
+BELO-CR runs multimodal ophthalmology cases under two prompting strategies:
 
 - **Sequential:** Q5 uses the model’s Q1–Q4 answers. Proposed investigations and treatments determine which findings and outcomes are shown.
 - **Individual:** Q5 uses expert reference answers to Q1–Q4. Later questions use reference context and the findings available at each stage.
@@ -18,13 +18,13 @@ From the repository root with Python 3.12:
 
 **Standalone tasks:** run Individual Q6 and Q7 with lm-eval and score responses using ROUGE-L F1.
 
-    lm-eval run --include_path tasks --tasks belo_cs_individual_q6,belo_cs_individual_q7 \
+    lm-eval run --include_path tasks --tasks belo_cr_individual_q6,belo_cr_individual_q7 \
       --model hf-multimodal --model_args pretrained=/path/to/checkpoint \
       --apply_chat_template --batch_size 1 --limit 5
 
-**Full cases:** run the first five cases through the BELO-CS controller using the lm-eval model API.
+**Full cases:** run the first five cases through the BELO-CR controller using the lm-eval model API.
 
-    belo-cs --strategy sequential --backend lm-eval --target-model hf-multimodal \
+    belo-cr --strategy sequential --backend lm-eval --target-model hf-multimodal \
       --model-args pretrained=/path/to/checkpoint --target-temperature 0 \
       --excel-path "$BELO_DATA/BELO2_dataset_100_case.xlsx" \
       --pmc-image-root "$BELO_DATA/100 cases" --end-row 4 \
@@ -43,6 +43,6 @@ Install the required extras with `pip install -e '.[metrics,judge]'`.
 ## Tests
 
     python -m unittest discover -s tests
-    python -m belo_cs.verify "$BELO_DATA"
+    python -m belo_cr.verify "$BELO_DATA"
     python tests/harness_check.py
     HF_HUB_OFFLINE=1 python tests/tiny_vlm.py

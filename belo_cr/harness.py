@@ -1,4 +1,4 @@
-"""Bridge the stateful BELO-CS trajectory to lm-eval's multimodal model API."""
+"""Bridge the stateful BELO-CR trajectory to lm-eval's multimodal model API."""
 from PIL import Image
 from lm_eval.api.instance import Instance
 from lm_eval.api.registry import get_model
@@ -43,7 +43,7 @@ class HarnessClient:
         if images:
             args += ({"visual": images},)
         request = Instance(request_type="generate_until", doc={}, arguments=args, idx=0,
-                           metadata=("belo_cs_trajectory", self.index, 1))
+                           metadata=("belo_cr_trajectory", self.index, 1))
         self.index += 1
         answer, = self.lm.generate_until([request])
         self.last_response_meta = dict(backend="lm-eval", model=type(self.lm).__name__,

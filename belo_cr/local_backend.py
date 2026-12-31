@@ -4,7 +4,7 @@ from PIL import Image
 import torch
 from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoProcessor, AutoTokenizer
 
-from belo_cs.matching import ADJUDICATOR
+from belo_cr.matching import ADJUDICATOR
 
 
 class Local:

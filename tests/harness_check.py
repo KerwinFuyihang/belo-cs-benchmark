@@ -8,9 +8,9 @@ from lm_eval.api.model import LM
 from lm_eval.evaluator import evaluate
 from lm_eval.tasks import TaskManager
 
-from belo_cs.dataset import load_cases
-from belo_cs.harness import HarnessClient
-from belo_cs.protocol import run_case, diagnosis_input
+from belo_cr.dataset import load_cases
+from belo_cr.harness import HarnessClient
+from belo_cr.protocol import run_case, diagnosis_input
 
 
 class Probe(LM):
@@ -55,7 +55,7 @@ if __name__ == "__main__":
     lm = Probe()
     manager = TaskManager(include_path=str(Path(__file__).resolve().parents[1]/"tasks"),
                           include_defaults=False)
-    tasks = manager.load(["belo_cs_individual_q6","belo_cs_individual_q7"])
+    tasks = manager.load(["belo_cr_individual_q6","belo_cr_individual_q7"])
     result = evaluate(lm=lm, task_dict=tasks, limit=5, apply_chat_template=True,
                       bootstrap_iters=0, log_samples=False)
     assert lm.calls == 10 and len(result["results"]) == 2

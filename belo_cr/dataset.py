@@ -6,7 +6,7 @@ from typing import Any, List
 
 import openpyxl
 
-from belo_cs.matching import clean_gt_candidate_label, section_label
+from belo_cr.matching import clean_gt_candidate_label, section_label
 
 def split_figure_refs(figure_text: Any) -> List[str]:
     if not figure_text:

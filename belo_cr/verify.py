@@ -4,8 +4,8 @@ import csv
 from pathlib import Path
 
 from PIL import Image
-from belo_cs.dataset import load_cases
-from belo_cs.protocol import run_case
+from belo_cr.dataset import load_cases
+from belo_cr.protocol import run_case
 
 
 class Probe:

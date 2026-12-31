@@ -4,9 +4,9 @@ import types
 import unittest
 from unittest.mock import Mock, patch
 
-from belo_cs.dataset import Case, Entry
-from belo_cs.matching import match
-from belo_cs.protocol import run_case
+from belo_cr.dataset import Case, Entry
+from belo_cr.matching import match
+from belo_cr.protocol import run_case
 
 
 def fixture():
@@ -104,7 +104,7 @@ class Boundaries(unittest.TestCase):
         sdk.BadRequestError = ValueError
         sdk.OpenAI = Mock()
         with patch.dict(sys.modules, {"openai": sdk}):
-            from belo_cs import belo_v2_deepseek_client as deep
+            from belo_cr import belo_v2_deepseek_client as deep
         target = deep.DeepSeekLLMClient.__new__(deep.DeepSeekLLMClient)
         target.cfg = types.SimpleNamespace()
         target.model_name = "deepseek-v4-pro"
